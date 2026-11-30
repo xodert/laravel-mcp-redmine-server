@@ -10,12 +10,14 @@ use App\Mcp\Tools\GetIssueStatusesTool;
 use App\Mcp\Tools\GetIssueTool;
 use App\Mcp\Tools\GetMyTimesTool;
 use App\Mcp\Tools\GetProjectIssuesTool;
+use App\Mcp\Tools\GetProjectMembersTool;
 use App\Mcp\Tools\GetProjectsTool;
 use App\Mcp\Tools\GetTimeEntryActivitiesTool;
 use App\Mcp\Tools\GetTrackersTool;
 use App\Mcp\Tools\GetUsersTool;
 use App\Mcp\Tools\LogTimeTool;
 use App\Mcp\Tools\UpdateIssueStatusTool;
+use App\Mcp\Tools\UpdateIssueTool;
 use Illuminate\JsonSchema\JsonSchemaTypeFactory;
 
 dataset('toolsWithSchema', [
@@ -25,7 +27,9 @@ dataset('toolsWithSchema', [
     'GetIssueTool' => GetIssueTool::class,
     'CreateIssueTool' => CreateIssueTool::class,
     'UpdateIssueStatusTool' => UpdateIssueStatusTool::class,
+    'UpdateIssueTool' => UpdateIssueTool::class,
     'GetProjectIssuesTool' => GetProjectIssuesTool::class,
+    'GetProjectMembersTool' => GetProjectMembersTool::class,
     'CheckUnloggedUsersTool' => CheckUnloggedUsersTool::class,
     'GetUsersTool' => GetUsersTool::class,
     'GetProjectsTool' => GetProjectsTool::class,

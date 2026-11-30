@@ -14,12 +14,14 @@ use App\Mcp\Tools\GetIssueStatusesTool;
 use App\Mcp\Tools\GetIssueTool;
 use App\Mcp\Tools\GetMyTimesTool;
 use App\Mcp\Tools\GetProjectIssuesTool;
+use App\Mcp\Tools\GetProjectMembersTool;
 use App\Mcp\Tools\GetProjectsTool;
 use App\Mcp\Tools\GetTimeEntryActivitiesTool;
 use App\Mcp\Tools\GetTrackersTool;
 use App\Mcp\Tools\GetUsersTool;
 use App\Mcp\Tools\LogTimeTool;
 use App\Mcp\Tools\UpdateIssueStatusTool;
+use App\Mcp\Tools\UpdateIssueTool;
 use Laravel\Mcp\Server;
 use Laravel\Mcp\Server\Attributes\Instructions;
 use Laravel\Mcp\Server\Attributes\Name;
@@ -44,12 +46,14 @@ final class RedmineServer extends Server
         GetIssuePrioritiesTool::class,
         GetTimeEntryActivitiesTool::class,
         GetUsersTool::class,
+        GetProjectMembersTool::class,
         GetIssueTool::class,
         LogTimeTool::class,
         GetMyTimesTool::class,
         GetAssignedIssuesTool::class,
         CreateIssueTool::class,
         UpdateIssueStatusTool::class,
+        UpdateIssueTool::class,
         DeleteIssueTool::class,
         DeleteTimeEntryTool::class,
         GetProjectIssuesTool::class,
