@@ -32,6 +32,10 @@ REDMINE_API_KEY=your_admin_api_key
 # Optional: fallback user ID when /users/current.json returns 403
 REDMINE_DEFAULT_USER_ID=
 
+# Optional: deployment-specific guidance appended to the server's MCP instructions
+# (e.g. ticket templates, team conventions). Use double quotes for multi-line values.
+REDMINE_MCP_EXTRA_INSTRUCTIONS=
+
 # Bearer token that clients must send to use the HTTP endpoint
 MCP_AUTH_TOKEN=your-secret-token
 ```
@@ -339,7 +343,7 @@ app/
     RedmineService.php              — Redmine REST API client
 config/
   mcp.php                           — MCP_AUTH_TOKEN
-  redmine.php                       — REDMINE_BASE_URL, REDMINE_API_KEY, REDMINE_DEFAULT_USER_ID
+  redmine.php                       — REDMINE_BASE_URL, REDMINE_API_KEY, REDMINE_DEFAULT_USER_ID, REDMINE_MCP_EXTRA_INSTRUCTIONS
 routes/
   ai.php                            — Mcp::web() and Mcp::local() registration
 ```

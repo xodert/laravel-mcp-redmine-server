@@ -24,6 +24,7 @@ use Laravel\Mcp\Server;
 use Laravel\Mcp\Server\Attributes\Instructions;
 use Laravel\Mcp\Server\Attributes\Name;
 use Laravel\Mcp\Server\Attributes\Version;
+use Laravel\Mcp\Server\ServerContext;
 
 #[Name('Redmine PM Server')]
 #[Version('1.0.0')]
@@ -55,4 +56,22 @@ final class RedmineServer extends Server
         GetProjectIssuesTool::class,
         CheckUnloggedUsersTool::class,
     ];
+
+    /**
+     * Append deployment-specific guidance from config to the built-in instructions.
+     */
+    public function createContext(): ServerContext
+    {
+        $context = parent::createContext();
+
+        $extraInstructions = config('redmine.extra_instructions');
+
+        if (! is_string($extraInstructions) || mb_trim($extraInstructions) === '') {
+            return $context;
+        }
+
+        $context->instructions = mb_rtrim($context->instructions)."\n\n".mb_trim($extraInstructions);
+
+        return $context;
+    }
 }
